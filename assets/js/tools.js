@@ -52,7 +52,7 @@ default:return{label:"Result",value:"—",detail:"Choose a tool to begin."};
 
 // Optional advanced settings. These are progressively disclosed in the interface.
 window.ONE5_ADVANCED_FIELDS = {
-  profit:[["units","Units sold","number",10],["overhead","Allocated fixed overhead per sale","number",0],["targetMargin","Target profit margin (%)","number",25]],
+  profit:[["units","Units sold","number",10],["overhead","Total fixed overhead allocated to this calculation","number",0],["targetMargin","Target profit margin (%)","number",25]],
   "break-even":[["targetProfit","Target profit beyond break-even","number",0],["safetyMargin","Desired safety margin (%)","number",10]],
   "cash-flow":[["recurringIncome","Additional recurring receipts","number",0],["recurringCosts","Additional recurring payments","number",0],["reserve","Minimum cash reserve target","number",0]],
   loan:[["extraPayment","Extra monthly repayment","number",0],["upfrontFee","Upfront loan fees","number",0]],
@@ -79,7 +79,7 @@ window.ONE5_CALCULATE_ADVANCED = function(id,v){
       const units=Math.max(0,n("units")), overhead=Math.max(0,n("overhead")), perSale=Number(String(base.value).replace(/[^0-9.-]/g,""))||0;
       const total=perSale*units-overhead;
       const revenue=n("price")*units;
-      return {...base,label:"Estimated profit after allocated overhead",value:money(total),detail:"Per-sale profit multiplied by units sold, less allocated fixed overhead. Target margin is a planning reference, not a forecast.",stats:stats([["Profit per sale before overhead",money(perSale)],["Total revenue",money(revenue)],["Profit margin after overhead",pct(revenue?total/revenue*100:0)],["Target margin",pct(n("targetMargin"))]])};
+      return {...base,label:"Estimated profit after allocated overhead",value:money(total),detail:"Per-sale profit multiplied by units sold, less allocated fixed overhead. Target margin is a planning reference, not a forecast.",stats:stats([["Profit per sale before overhead",money(perSale)],["Total revenue",money(revenue)],["Profit margin after overhead",pct(revenue?total/revenue*100:0)],["Selling price for target margin",money(n("targetMargin")<100?(n("price")-perSale)/(1-Math.max(0,n("targetMargin"))/100):0)],["Target margin",pct(n("targetMargin"))]])};
     }
     case "break-even": {
       const contribution=n("price")-n("variable"), target=Math.max(0,n("fixed"))+Math.max(0,n("targetProfit"));
@@ -113,7 +113,7 @@ window.ONE5_CALCULATE_ADVANCED = function(id,v){
     }
     case "vat": {
       const r=n("rate"), second=n("secondRate"), decimals=Math.max(0,Math.min(4,Math.floor(n("rounding"))));
-      return {...base,value:new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:decimals}).format(Number(String(base.value).replace(/[^0-9.-]/g,""))||0),stats:[...(base.stats||[]),["Comparison VAT rate",pct(second)],["Rounding precision",decimals+" decimal places"]]};
+      return {...base,value:new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:decimals}).format(Number(String(base.value).replace(/[^0-9.-]/g,""))||0),stats:[...(base.stats||[]),["VAT at comparison rate",money((v.mode==="inclusive"?n("amount")-n("amount")/(1+second/100):n("amount")*second/100))],["Comparison VAT rate",pct(second)],["Rounding precision",decimals+" decimal places"]]};
     }
     case "sales-tax": {
       const amount=n("amount"), totalRate=Math.max(0,n("rate"))+Math.max(0,n("localRate")), taxable=amount+Math.max(0,n("shipping")), tax=taxable*totalRate/100;
