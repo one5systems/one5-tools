@@ -133,8 +133,8 @@ window.ONE5_CALCULATE_ADVANCED = function(id,v){
     }
     case "percentage": {
       const precision=Math.max(0,Math.min(6,Math.floor(n("precision")))), result=window.ONE5_CALCULATE(id,v);
-      const raw=Number(String(result.value).replace(/,/g,"")); 
-      return {...result,value:Number.isFinite(raw)?raw.toLocaleString(undefined,{maximumFractionDigits:precision}):result.value,detail:result.detail+" Display precision is configurable in advanced options."};
+      const isPct=String(result.value).includes("%"), raw=parseFloat(String(result.value).replace(/,/g,""));
+      return {...result,value:Number.isFinite(raw)?raw.toLocaleString(undefined,{maximumFractionDigits:precision})+(isPct?"%":""):result.value,detail:result.detail+" Display precision is configurable in advanced options."};
     }
     default:return base;
   }
