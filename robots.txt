@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://one5-tools.pages.dev/sitemap.xml
