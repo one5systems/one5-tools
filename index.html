@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="Practical free business calculators, invoice and quotation generators for entrepreneurs, freelancers and small businesses. No account required.">
+  <title>ONE5 Tools — Practical tools for better business decisions</title>
+  <link rel="canonical" href="https://one5systems.com/tools/">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script defer src="/assets/js/tools.js"></script>
+  <script defer src="/assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="ONE5 Tools home">
+        <span class="brand-mark">1<span>5</span></span>
+        <span class="brand-name">ONE5 <b>TOOLS</b><small>BY ONE5 SYSTEMS</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#tools">Explore tools</a><a href="#how-it-works">How it works</a><a href="/about/">About</a>
+        <a class="nav-cta" href="#tools">Use free tools <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> THE BUSINESS TOOLKIT THAT GETS TO WORK</div>
+          <h1>Make your next<br><em>business move</em><br>with confidence.</h1>
+          <p class="hero-lede">Straightforward calculators and practical business tools that turn everyday decisions into clear next steps.</p>
+          <div class="hero-actions"><a class="button button-light" href="#tools">Explore all tools <span>↓</span></a><span class="micro-note">Free to use · No sign-up required</span></div>
+          <div class="hero-proof"><div class="proof-avatars"><span>01</span><span>02</span><span>03</span></div><p>Built for independent businesses<br><b>wherever work happens.</b></p></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a business performance dashboard">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="dashboard-card">
+            <div class="dash-top"><span class="dash-label">BUSINESS SNAPSHOT</span><span class="live-dot">● LIVE PREVIEW</span></div>
+            <div class="dash-title">Know your numbers.</div>
+            <div class="metric-row"><div><small>Gross profit</small><strong>$4,280</strong><span class="positive">↗ 18.6%</span></div><div class="metric-icon">↗</div></div>
+            <div class="chart-wrap"><div class="chart-bars"><i style="height:34%"></i><i style="height:49%"></i><i style="height:41%"></i><i style="height:66%"></i><i style="height:56%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:100%"></i></div><div class="chart-labels"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div></div>
+            <div class="dash-bottom"><span>Profit margin</span><b>32.4%</b><span class="dash-pill">Healthy</span></div>
+          </div>
+          <div class="float-card float-top"><span class="float-icon">✳</span><span><small>QUICK CALCULATION</small><b>Break-even point</b></span><strong>✓</strong></div>
+          <div class="float-card float-bottom"><span class="float-icon purple">▤</span><span><small>READY WHEN YOU ARE</small><b>Invoice generator</b></span><span class="float-arrow">↗</span></div>
+        </div>
+      </div>
+      <div class="hero-footer container"><span>01 / PRACTICAL TOOLS</span><span>DESIGNED FOR REAL-WORLD WORK</span><span>02 / CLEAR ANSWERS</span></div>
+    </section>
+
+    <section class="trust-strip"><div class="container trust-inner"><span>LESS GUESSWORK.</span><span>MORE CLARITY.</span><span>BETTER BUSINESS DECISIONS.</span></div></section>
+
+    <section class="tools-section section-pad" id="tools">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow dark-eyebrow">YOUR WORK, MADE SIMPLER</div><h2>Find the tool for<br><em>what's next.</em></h2></div>
+          <p>From pricing a product to preparing a client quote, get the numbers and documents you need without adding another complicated system to your day.</p>
+        </div>
+        <div class="tool-controls">
+          <label class="search-box"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search tools..." aria-label="Search tools"></label>
+          <div class="category-filters" id="categoryFilters" aria-label="Filter tools">
+            <button class="filter-chip active" data-category="all">All tools <span>15</span></button>
+            <button class="filter-chip" data-category="documents">Documents</button>
+            <button class="filter-chip" data-category="finance">Finance</button>
+            <button class="filter-chip" data-category="pricing">Pricing & sales</button>
+            <button class="filter-chip" data-category="tax">Tax & shipping</button>
+            <button class="filter-chip" data-category="freelance">Freelancers</button>
+          </div>
+        </div>
+        <div class="tools-grid" id="toolsGrid" aria-live="polite"></div>
+        <div class="no-results" id="noResults" hidden>No tools match that search. Try another term.</div>
+      </div>
+    </section>
+
+    <section class="feature-band" id="how-it-works">
+      <div class="container feature-grid">
+        <div><div class="eyebrow">A BETTER WAY TO GET IT DONE</div><h2>Useful by design.<br><em>Simple by nature.</em></h2><p class="feature-intro">Business admin shouldn't slow down the work that matters. ONE5 Tools keeps everyday tasks clear, focused and accessible.</p><a class="text-link" href="#tools">Find your next tool <span>↗</span></a></div>
+        <div class="feature-list">
+          <article><span class="feature-number">01</span><div><h3>Start with what you know</h3><p>Enter a few straightforward details. No lengthy setup, account creation or complicated onboarding.</p></div><span class="feature-symbol">＋</span></article>
+          <article><span class="feature-number">02</span><div><h3>Get a clear result</h3><p>See the important figures, understand how they are calculated and make a more informed decision.</p></div><span class="feature-symbol">↗</span></article>
+          <article><span class="feature-number">03</span><div><h3>Take the next step</h3><p>Print, save or use your result in the real world. Your work stays in your browser unless you choose to export it.</p></div><span class="feature-symbol">→</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta"><div class="container closing-inner"><div><div class="eyebrow">A LITTLE MORE CLARITY GOES A LONG WAY</div><h2>Get back to<br><em>moving business forward.</em></h2></div><a class="button button-light" href="#tools">Explore the toolkit <span>↗</span></a></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="/"><span class="brand-mark">1<span>5</span></span><span class="brand-name">ONE5 <b>TOOLS</b><small>BY ONE5 SYSTEMS</small></span></a><p>Practical tools for people building<br>and running independent businesses.</p><div class="footer-links"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:hello@one5systems.com">Contact</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> ONE5 Systems. All rights reserved.</span><span>Independent tools for better business decisions.</span></div></footer>
+
+  <dialog class="tool-dialog" id="toolDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><div><span class="dialog-kicker" id="dialogCategory">ONE5 TOOL</span><h2 id="dialogTitle">Tool title</h2><p id="dialogDescription"></p></div><button class="dialog-close" id="dialogClose" aria-label="Close tool">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-foot"><span>Calculations run in your browser.</span><button class="button button-outline" id="dialogDone">Close tool</button></div></dialog>
+</body>
+</html>
