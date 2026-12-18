@@ -49,3 +49,93 @@ case"percentage":{const a=n("base"),b=n("value");if(v.mode==="change"){const cha
 default:return{label:"Result",value:"—",detail:"Choose a tool to begin."};
 }
 };
+
+// Optional advanced settings. These are progressively disclosed in the interface.
+window.ONE5_ADVANCED_FIELDS = {
+  profit:[["units","Units sold","number",10],["overhead","Total fixed overhead allocated to this calculation","number",0],["targetMargin","Target profit margin (%)","number",25]],
+  "break-even":[["targetProfit","Target profit beyond break-even","number",0],["safetyMargin","Desired safety margin (%)","number",10]],
+  "cash-flow":[["recurringIncome","Additional recurring receipts","number",0],["recurringCosts","Additional recurring payments","number",0],["reserve","Minimum cash reserve target","number",0]],
+  loan:[["extraPayment","Extra monthly repayment","number",0],["upfrontFee","Upfront loan fees","number",0]],
+  markup:[["overhead","Additional overhead per unit","number",0],["roundTo","Round selling price up to (e.g. 0.05 or 1)","number",0]],
+  discount:[["extraDiscount","Additional fixed discount","number",0],["taxRate","Tax after discount (%)","number",0]],
+  commission:[["threshold","Sales threshold for higher rate","number",5000],["higherRate","Commission rate above threshold (%)","number",12],["bonus","Additional performance bonus","number",0]],
+  vat:[["rounding","Decimal places (0–4)","number",2],["secondRate","Additional VAT rate to compare (%)","number",0]],
+  "sales-tax":[["localRate","Additional local tax rate (%)","number",0],["shipping","Shipping subject to tax","number",0]],
+  shipping:[["weight","Shipment weight (kg)","number",0],["costPerKg","Cost per kg","number",0],["fuelPct","Fuel surcharge (%)","number",0],["insurancePct","Insurance (%)","number",0],["remoteFee","Remote-area fee","number",0]],
+  "hourly-rate":[["buffer","Profit / contingency buffer (%)","number",10],["unpaidWeeks","Additional unpaid weeks per year","number",0]],
+  salary:[["bonus","Annual bonus / additional pay","number",0],["deductions","Estimated deductions (%)","number",0],["hoursPerWeek","Working hours per week","number",40],["weeksPerYear","Working weeks per year","number",52]],
+  percentage:[["precision","Decimal places (0–6)","number",2],["rounding","Rounding adjustment","select","normal"]]
+};
+
+window.ONE5_CALCULATE_ADVANCED = function(id,v){
+  const base = window.ONE5_CALCULATE(id,v);
+  const n = k => Number(v[k] || 0);
+  const c = v.currency || "USD";
+  const money = x => new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:2}).format(x);
+  const pct = x => x.toFixed(2)+"%";
+  const stats = (items) => items;
+  switch(id){
+    case "profit": {
+      const units=Math.max(0,n("units")), overhead=Math.max(0,n("overhead")), perSale=Number(String(base.value).replace(/[^0-9.-]/g,""))||0;
+      const total=perSale*units-overhead;
+      const revenue=n("price")*units;
+      return {...base,label:"Estimated profit after allocated overhead",value:money(total),detail:"Per-sale profit multiplied by units sold, less allocated fixed overhead. Target margin is a planning reference, not a forecast.",stats:stats([["Profit per sale before overhead",money(perSale)],["Total revenue",money(revenue)],["Profit margin after overhead",pct(revenue?total/revenue*100:0)],["Selling price for target margin",money(n("targetMargin")<100?(n("price")-perSale)/(1-Math.max(0,n("targetMargin"))/100):0)],["Target margin",pct(n("targetMargin"))]])};
+    }
+    case "break-even": {
+      const contribution=n("price")-n("variable"), target=Math.max(0,n("fixed"))+Math.max(0,n("targetProfit"));
+      const units=contribution>0?Math.ceil(target/contribution):null;
+      const safe=units===null?null:Math.ceil(units*(1+Math.max(0,n("safetyMargin"))/100));
+      return {...base,label:"Units for target profit",value:units===null?"Not achievable":units.toLocaleString(),detail:"Includes the requested target profit. Safety-margin units add a planning buffer.",stats:[["Break-even units",contribution>0?Math.ceil(n("fixed")/contribution).toLocaleString():"—"],["Units with safety margin",safe===null?"—":safe.toLocaleString()],["Target profit",money(n("targetProfit"))],["Revenue at target",units===null?"—":money(units*n("price"))]]};
+    }
+    case "cash-flow": {
+      const opening=n("opening"), income=n("income")+n("recurringIncome"), out=n("outgoing")+n("recurringCosts"), closing=opening+income-out;
+      return {...base,label:"Forecast closing cash balance",value:money(closing),detail:"Includes additional recurring receipts and payments entered in advanced options. This is a single-period estimate.",stats:[["Net cash flow",money(income-out)],["Cash reserve target",money(n("reserve"))],["Above / below reserve",money(closing-n("reserve"))],["Cash received",money(income)],["Cash paid",money(out)]]};
+    }
+    case "loan": {
+      const p=Math.max(0,n("principal")), r=n("rate")/1200, m=Math.floor(n("months")), extra=Math.max(0,n("extraPayment")), fee=Math.max(0,n("upfrontFee"));
+      if(m<1)return base;
+      const scheduled=r===0?p/m:p*r/(1-Math.pow(1+r,-m));
+      let balance=p, interest=0, paid=0, months=0;
+      while(balance>0.005 && months<1200){const charge=balance*r;interest+=charge;const payment=Math.min(balance+charge,scheduled+extra);balance=Math.max(0,balance+charge-payment);paid+=payment;months++;if(payment<=charge)break;}
+      return {...base,label:"Estimated monthly repayment",value:money(scheduled+extra),detail:"Amortisation estimate assumes a fixed monthly rate and applies extra payments each month. Actual lender terms may differ.",stats:[["Scheduled payment",money(scheduled)],["Extra monthly payment",money(extra)],["Estimated payoff time",months+" months"],["Estimated interest",money(interest)],["Upfront fees",money(fee)],["Estimated total cost",money(paid+fee)]]};
+    }
+    case "markup": {
+      const cost=n("cost")+Math.max(0,n("overhead")), raw=cost*(1+n("markup")/100), step=n("roundTo"), price=step>0?Math.ceil((raw-1e-10)/step)*step:raw;
+      return {...base,label:"Suggested selling price",value:money(price),detail:"Includes additional per-unit overhead and optionally rounds the price upward to your chosen increment.",stats:[["Adjusted unit cost",money(cost)],["Gross profit per unit",money(price-cost)],["Gross margin",pct(price?((price-cost)/price)*100:0)],["Markup",pct(n("markup"))]]};
+    }
+    case "discount": {
+      const original=Math.max(0,n("price")), saved=original*Math.max(0,n("discount"))/100+Math.max(0,n("extraDiscount")), net=Math.max(0,original-saved), tax=net*Math.max(0,n("taxRate"))/100;
+      return {...base,label:"Final customer total",value:money(net+tax),detail:"Applies the percentage and fixed discounts before calculating the optional tax.",stats:[["Original price",money(original)],["Total discount",money(Math.min(original,saved))],["Price after discount",money(net)],["Tax",money(tax)],["Customer saves",pct(original?Math.min(original,saved)/original*100:0)]]};
+    }
+    case "commission": {
+      const sale=Math.max(0,n("sale")), threshold=Math.max(0,n("threshold")), low=Math.min(sale,threshold)*n("rate")/100, high=Math.max(0,sale-threshold)*n("higherRate")/100, bonus=n("bonus");
+      return {...base,label:"Total commission and bonus",value:money(low+high+bonus),detail:"Uses the standard rate up to the threshold and the higher rate only on the portion above it.",stats:[["Commission below threshold",money(low)],["Commission above threshold",money(high)],["Performance bonus",money(bonus)],["Total sale amount",money(sale)]]};
+    }
+    case "vat": {
+      const r=n("rate"), second=n("secondRate"), decimals=Math.max(0,Math.min(4,Math.floor(n("rounding"))));
+      return {...base,value:new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:decimals}).format(Number(String(base.value).replace(/[^0-9.-]/g,""))||0),stats:[...(base.stats||[]),["VAT at comparison rate",money((v.mode==="inclusive"?n("amount")-n("amount")/(1+second/100):n("amount")*second/100))],["Comparison VAT rate",pct(second)],["Rounding precision",decimals+" decimal places"]]};
+    }
+    case "sales-tax": {
+      const amount=n("amount"), totalRate=Math.max(0,n("rate"))+Math.max(0,n("localRate")), taxable=amount+Math.max(0,n("shipping")), tax=taxable*totalRate/100;
+      return {...base,label:"Total including combined sales tax",value:money(amount+Math.max(0,n("shipping"))+tax),detail:"Combines the entered sales-tax rate and additional local rate. Shipping entered here is treated as taxable.",stats:[["Combined tax rate",pct(totalRate)],["Taxable amount",money(taxable)],["Total tax",money(tax)],["Shipping",money(n("shipping"))]]};
+    }
+    case "shipping": {
+      const transport=Math.max(0,n("distance"))*Math.max(0,n("rate"))+Math.max(0,n("weight"))*Math.max(0,n("costPerKg")), fuel=transport*Math.max(0,n("fuelPct"))/100, insurance=(transport+fuel)*Math.max(0,n("insurancePct"))/100, total=transport+fuel+insurance+Math.max(0,n("handling"))+Math.max(0,n("surcharge"))+Math.max(0,n("remoteFee"));
+      return {...base,label:"Estimated shipping total",value:money(total),detail:"Adds distance and weight charges, fuel surcharge, insurance, handling, other surcharges and remote-area fee.",stats:[["Transport and weight",money(transport)],["Fuel surcharge",money(fuel)],["Insurance",money(insurance)],["Handling and other fees",money(n("handling")+n("surcharge")+n("remoteFee"))]]};
+    }
+    case "hourly-rate": {
+      const weeks=Math.max(0,n("weeks")-Math.max(0,n("unpaidWeeks"))), hours=Math.max(0,n("hours"))*weeks, baseCost=n("income")+n("overhead"), buffered=baseCost*(1+Math.max(0,n("buffer"))/100), rate=hours>0?buffered/hours:0;
+      return {...base,label:"Suggested hourly rate",value:money(rate),detail:"Accounts for additional unpaid weeks and a profit or contingency buffer, then divides by annual billable hours.",stats:[["Annual billable hours",hours.toLocaleString()],["Income plus overhead",money(baseCost)],["Buffer amount",money(buffered-baseCost)],["Unpaid weeks",String(n("unpaidWeeks"))]]};
+    }
+    case "salary": {
+      const annual=n("amount")*({hour:Math.max(1,n("hoursPerWeek"))*Math.max(1,n("weeksPerYear")),week:Math.max(1,n("weeksPerYear")),month:12,year:1}[v.period]||1)+n("bonus"), net=annual*(1-Math.max(0,Math.min(100,n("deductions")))/100);
+      return {...base,label:"Annual gross equivalent",value:money(annual),detail:"Adds annual bonus and estimates take-home pay using your entered deduction percentage. Actual payroll deductions vary by jurisdiction.",stats:[["Monthly gross",money(annual/12)],["Weekly gross",money(annual/Math.max(1,n("weeksPerYear")))],["Hourly gross",money(annual/(Math.max(1,n("hoursPerWeek"))*Math.max(1,n("weeksPerYear"))))],["Estimated annual net",money(net)],["Estimated deductions",money(annual-net)]]};
+    }
+    case "percentage": {
+      const precision=Math.max(0,Math.min(6,Math.floor(n("precision")))), result=window.ONE5_CALCULATE(id,v);
+      const isPct=String(result.value).includes("%"), raw=parseFloat(String(result.value).replace(/,/g,""));
+      return {...result,value:Number.isFinite(raw)?raw.toLocaleString(undefined,{maximumFractionDigits:precision})+(isPct?"%":""):result.value,detail:result.detail+" Display precision is configurable in advanced options."};
+    }
+    default:return base;
+  }
+};
