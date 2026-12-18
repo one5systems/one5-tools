@@ -15,5 +15,5 @@ $("#categoryFilters")?.addEventListener("click",e=>{const b=e.target.closest("[d
 $("#menuToggle")?.addEventListener("click",()=>{const nav=$("#mainNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open))});
 $("#mainNav")?.addEventListener("click",e=>{if(e.target.closest("a")){$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false")}});
 $("#dialogClose")?.addEventListener("click",()=>dialog.close());$("#dialogDone")?.addEventListener("click",()=>dialog.close());dialog?.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-$("#year")&&($("#year").textContent=new Date().getFullYear());render();
+$("#year")&&($("#year").textContent=new Date().getFullYear());render();const requestedTool=new URLSearchParams(window.location.search).get("tool");if(requestedTool)openTool(requestedTool);
 })();
