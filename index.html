@@ -33,7 +33,7 @@
         <span class="brand-mark">1<span>5</span></span>
         <span class="brand-name">ONE5 <b>SYSTEMS</b><small>TOOLS FOR BUSINESS</small></span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false"><span></span><span></span></button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="#tools">Explore tools</a><a href="#how-it-works">How it works</a><a href="/guides/">Guides</a><a href="/about/">About</a>
         <a class="nav-cta" href="#tools">Use free tools <span>↗</span></a>
@@ -79,12 +79,12 @@
         <div class="tool-controls">
           <label class="search-box"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search tools..." aria-label="Search tools"></label>
           <div class="category-filters" id="categoryFilters" aria-label="Filter tools">
-            <button class="filter-chip active" data-category="all">All tools <span>15</span></button>
-            <button class="filter-chip" data-category="documents">Documents</button>
-            <button class="filter-chip" data-category="finance">Finance</button>
-            <button class="filter-chip" data-category="pricing">Pricing & sales</button>
-            <button class="filter-chip" data-category="tax">Tax & shipping</button>
-            <button class="filter-chip" data-category="freelance">Freelancers</button>
+            <button type="button" class="filter-chip active" data-category="all">All tools <span>15</span></button>
+            <button type="button" class="filter-chip" data-category="documents">Documents</button>
+            <button type="button" class="filter-chip" data-category="finance">Finance</button>
+            <button type="button" class="filter-chip" data-category="pricing">Pricing & sales</button>
+            <button type="button" class="filter-chip" data-category="tax">Tax & shipping</button>
+            <button type="button" class="filter-chip" data-category="freelance">Freelancers</button>
           </div>
         </div>
         <div class="tools-grid" id="toolsGrid" aria-live="polite"></div>
@@ -108,6 +108,6 @@
 
   <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="/"><span class="brand-mark">1<span>5</span></span><span class="brand-name">ONE5 <b>SYSTEMS</b><small>TOOLS FOR BUSINESS</small></span></a><p>Independent digital tools for people building<br>and running businesses.</p><div class="footer-links"><a href="/about/">About</a><a href="/guides/">Guides</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> ONE5 Systems. All rights reserved.</span><span>Independent tools for better business decisions.</span></div></footer>
 
-  <dialog class="tool-dialog" id="toolDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><div><span class="dialog-kicker" id="dialogCategory">ONE5 TOOL</span><h2 id="dialogTitle">Tool title</h2><p id="dialogDescription"></p></div><button class="dialog-close" id="dialogClose" aria-label="Close tool">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-foot"><span>Calculations run in your browser.</span><button class="button button-outline" id="dialogDone">Close tool</button></div></dialog>
+  <dialog class="tool-dialog" id="toolDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><div><span class="dialog-kicker" id="dialogCategory">ONE5 TOOL</span><h2 id="dialogTitle">Tool title</h2><p id="dialogDescription"></p></div><button type="button" class="dialog-close" id="dialogClose" aria-label="Close tool">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-foot"><span>Calculations run in your browser.</span><button class="button button-outline" id="dialogDone">Close tool</button></div></dialog>
 </body>
 </html>
