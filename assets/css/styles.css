@@ -9,3 +9,18 @@
 .advanced-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:2px 0 16px}
 .advanced-fields .field input,.advanced-fields .field select{background:#fff}
 @media(max-width:680px){.advanced-options,.advanced-fields{grid-column:1}.advanced-fields{grid-template-columns:1fr}.advanced-options summary{flex-wrap:wrap}.advanced-options summary span{width:100%;margin-left:0}}
+
+
+/* Accessibility: visible keyboard focus and reduced-motion support */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #76d7a5;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
