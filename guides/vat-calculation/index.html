@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Learn the difference between adding VAT to a net price and extracting VAT from a VAT-inclusive total, with examples and cautions.">
+  <title>VAT Calculation: Adding VAT and Extracting VAT | ONE5 Tools</title>
+  <link rel="canonical" href="https://one5-tools.pages.dev/guides/vat-calculation/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ONE5 Tools">
+  <meta property="og:title" content="VAT Calculation: Adding VAT and Extracting VAT | ONE5 Tools">
+  <meta property="og:description" content="Learn the difference between adding VAT to a net price and extracting VAT from a VAT-inclusive total, with examples and cautions.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="/" aria-label="ONE5 Tools home"><span class="brand-mark">1<span>5</span></span><span class="brand-name">ONE5 <b>TOOLS</b><small>BY ONE5 SYSTEMS</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="/#tools">Explore tools</a><a href="/guides/">Business guides</a><a href="/about/">About</a></nav>
+  </div></header>
+  <section class="page-hero"><div class="container"><div class="eyebrow">TAX CALCULATIONS</div><h1>Add VAT.<br><em>Or extract it.</em></h1></div></section>
+  <main id="main" class="container page-content">
+    <p class="updated">A practical guide from ONE5 Tools · General information, not professional advice</p>
+    
+<p>Value Added Tax (VAT) is generally charged at a rate set by the relevant tax authority. A basic VAT calculation can either add tax to a net amount or separate the VAT already included in a gross amount.</p>
+<h2>Adding VAT to a net price</h2>
+<p><strong>VAT amount = Net amount × VAT rate</strong></p>
+<p><strong>Gross amount = Net amount + VAT amount</strong></p>
+<p>Example: if the net price is $100 and the assumed VAT rate is 20%, VAT is $20 and the gross total is $120.</p>
+<h2>Extracting VAT from a VAT-inclusive price</h2>
+<p>When the total already includes VAT, do not simply multiply the gross amount by the rate. Instead:</p>
+<p><strong>Net amount = Gross amount ÷ (1 + VAT rate)</strong></p>
+<p><strong>VAT amount = Gross amount − Net amount</strong></p>
+<p>Example: if the gross amount is $120 at an assumed 20% VAT rate, the net amount is $100 and the VAT component is $20.</p>
+<h2>Why the two modes differ</h2>
+<p>When adding VAT, the rate is applied to the net amount. When extracting VAT, the tax is a portion of the gross total. At 20%, VAT represents 20/120—or 16.67%—of the VAT-inclusive total.</p>
+<h2>Rates and rounding</h2>
+<p>VAT rates, exemptions, zero-rating, place-of-supply rules and rounding requirements differ by jurisdiction and transaction type. Use the rate applicable to the specific supply and follow the tax authority's rules for invoice-level or line-level rounding.</p>
+<h2>Use the calculator</h2>
+<p>The <a href="/#tools">VAT Calculator</a> can add VAT to a net amount or extract VAT from an inclusive amount. Its advanced options allow a second rate comparison and configurable display precision.</p>
+<h2>Important limitations</h2>
+<p>This calculator applies one entered rate to one amount. It does not determine whether a business must register, whether a supply is taxable, which country's rules apply, whether input tax is recoverable, or how a complex invoice should be treated. Verify the applicable rules with the relevant tax authority or a qualified tax professional.</p>
+    <p><a href="/guides/">← Back to all business guides</a></p>
+    <p><a href="/#tools">Explore all free ONE5 Tools →</a></p>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> ONE5 Systems.</span><span><a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span></div></footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear()</script>
+</body></html>
