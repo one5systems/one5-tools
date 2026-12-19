@@ -76,10 +76,14 @@ window.ONE5_CALCULATE_ADVANCED = function(id,v){
   const stats = (items) => items;
   switch(id){
     case "profit": {
-      const units=Math.max(0,n("units")), overhead=Math.max(0,n("overhead")), perSale=Number(String(base.value).replace(/[^0-9.-]/g,""))||0;
+      const units=Math.max(0,n("units")), overhead=Math.max(0,n("overhead"));
+      const directCost=Math.max(0,n("cost"))+Math.max(0,n("fees"))+Math.max(0,n("shipping"))+Math.max(0,n("packaging"))+Math.max(0,n("ads"))+Math.max(0,n("returns"));
+      const perSale=n("price")-directCost;
       const total=perSale*units-overhead;
       const revenue=n("price")*units;
-      return {...base,label:"Estimated profit after allocated overhead",value:money(total),detail:"Per-sale profit multiplied by units sold, less allocated fixed overhead. Target margin is a planning reference, not a forecast.",stats:stats([["Profit per sale before overhead",money(perSale)],["Total revenue",money(revenue)],["Profit margin after overhead",pct(revenue?total/revenue*100:0)],["Selling price for target margin",money(n("targetMargin")<100?(n("price")-perSale)/(1-Math.max(0,n("targetMargin"))/100):0)],["Target margin",pct(n("targetMargin"))]])};
+      const targetMargin=Math.max(0,Math.min(100,n("targetMargin")));
+      const targetPrice=targetMargin<100?directCost/(1-targetMargin/100):null;
+      return {...base,label:"Estimated profit after allocated overhead",value:money(total),detail:"Per-sale profit calculated from the entered numeric costs, multiplied by units sold, less allocated fixed overhead. Target margin is a planning reference, not a forecast.",stats:stats([["Profit per sale before overhead",money(perSale)],["Total revenue",money(revenue)],["Profit margin after overhead",pct(revenue?total/revenue*100:0)],["Selling price for target margin",targetPrice===null?"Not finite at 100%":money(targetPrice)],["Target margin",pct(targetMargin)]])};
     }
     case "break-even": {
       const contribution=n("price")-n("variable"), target=Math.max(0,n("fixed"))+Math.max(0,n("targetProfit"));
