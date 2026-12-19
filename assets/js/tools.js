@@ -116,8 +116,9 @@ window.ONE5_CALCULATE_ADVANCED = function(id,v){
       return {...base,label:"Total commission and bonus",value:money(low+high+bonus),detail:"Uses the standard rate up to the threshold and the higher rate only on the portion above it.",stats:[["Commission below threshold",money(low)],["Commission above threshold",money(high)],["Performance bonus",money(bonus)],["Total sale amount",money(sale)]]};
     }
     case "vat": {
-      const r=n("rate"), second=n("secondRate"), decimals=Math.max(0,Math.min(4,Math.floor(n("rounding"))));
-      return {...base,value:new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:decimals}).format(Number(String(base.value).replace(/[^0-9.-]/g,""))||0),stats:[...(base.stats||[]),["VAT at comparison rate",money((v.mode==="inclusive"?n("amount")-n("amount")/(1+second/100):n("amount")*second/100))],["Comparison VAT rate",pct(second)],["Rounding precision",decimals+" decimal places"]]};
+      const amount=n("amount"), rate=Math.max(0,n("rate"))/100, second=Math.max(0,n("secondRate"))/100, inclusive=v.mode==="inclusive", decimals=Math.max(0,Math.min(4,Math.floor(n("rounding"))));
+      const vat=inclusive?amount-amount/(1+rate):amount*rate, total=inclusive?amount:amount+vat, comparisonVat=inclusive?amount-amount/(1+second):amount*second;
+      return {...base,value:new Intl.NumberFormat(undefined,{style:"currency",currency:c,maximumFractionDigits:decimals}).format(total),stats:[...(base.stats||[]),["VAT at comparison rate",money(comparisonVat)],["Comparison VAT rate",pct(second*100)],["Rounding precision",decimals+" decimal places"]]};
     }
     case "sales-tax": {
       const amount=n("amount"), totalRate=Math.max(0,n("rate"))+Math.max(0,n("localRate")), taxable=amount+Math.max(0,n("shipping")), tax=taxable*totalRate/100;
@@ -136,9 +137,11 @@ window.ONE5_CALCULATE_ADVANCED = function(id,v){
       return {...base,label:"Annual gross equivalent",value:money(annual),detail:"Adds annual bonus and estimates take-home pay using your entered deduction percentage. Actual payroll deductions vary by jurisdiction.",stats:[["Monthly gross",money(annual/12)],["Weekly gross",money(annual/Math.max(1,n("weeksPerYear")))],["Hourly gross",money(annual/(Math.max(1,n("hoursPerWeek"))*Math.max(1,n("weeksPerYear"))))],["Estimated annual net",money(net)],["Estimated deductions",money(annual-net)]]};
     }
     case "percentage": {
-      const precision=Math.max(0,Math.min(6,Math.floor(n("precision")))), result=window.ONE5_CALCULATE(id,v);
-      const isPct=String(result.value).includes("%"), raw=parseFloat(String(result.value).replace(/,/g,""));
-      return {...result,value:Number.isFinite(raw)?raw.toLocaleString(undefined,{maximumFractionDigits:precision})+(isPct?"%":""):result.value,detail:result.detail+" Display precision is configurable in advanced options."};
+      const precision=Math.max(0,Math.min(6,Math.floor(n("precision")))), a=n("base"), b=n("value"), mode=v.mode||"of";
+      const isPct=mode==="change"||mode==="what";
+      const raw=mode==="change"?(a?((b-a)/Math.abs(a))*100:0):mode==="what"?(a?b/a*100:0):a*b/100;
+      const result=window.ONE5_CALCULATE(id,v);
+      return {...result,value:raw.toLocaleString(undefined,{maximumFractionDigits:precision})+(isPct?"%":""),detail:result.detail+" Display precision is configurable in advanced options."};
     }
     default:return base;
   }
